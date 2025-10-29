@@ -1,0 +1,132 @@
+/* Arquivo: static/style.css (V2.0 - Estilo Final) */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9; 
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+header {
+    background-color: #007bff; 
+    color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+.tarefa {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 8px solid;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cores de Status */
+.pendente { border-color: #ffc107; }
+.em-andamento { border-color: #17a2b8; }
+.concluido { border-color: #28a745; }
+
+/* Cores de Prioridade (Fundo) */
+.alta { background-color: #fdd; } 
+.media { background-color: #fffac2; } 
+.baixa { background-color: #e6ffe6; } 
+
+.actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Botões - Cor padronizada para AZUL */
+.button-primary {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #007bff; 
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.button-primary:hover {
+    background-color: #0056b3;
+}
+
+.button-edit { 
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.button-edit:hover {
+    background-color: #117a8b;
+}
+
+.button-delete {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.button-delete:hover {
+    background-color: #c82333;
+}
+select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.empty-message {
+    text-align: center;
+    color: #6c757d;
+    font-size: 1.2em;
+    padding: 50px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+}
+
+/* Mensagem Flash */
+.flash {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+}
+.flash.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.flash.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.flash.warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+
+/* Contador */
+.contador {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+}
+.contador-item {
+    text-align: center;
+}
+.contador-item strong {
+    display: block;
+    font-size: 2em;
+}

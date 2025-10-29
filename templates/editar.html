@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tarefa: {{ tarefa['titulo'] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="text"], textarea, select, input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .button-submit {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .button-submit:hover {
+            background-color: #0056b3;
+        }
+        .button-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Editando: {{ tarefa['titulo'] }}</h1>
+    </header>
+
+    <main>
+        <form method="POST" action="{{ url_for('editar', id=tarefa['id']) }}">
+            
+            <label for="titulo">Título da Tarefa (Obrigatório):</label>
+            <input type="text" id="titulo" name="titulo" value="{{ tarefa['titulo'] }}" required>
+
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" name="descricao" rows="4">{{ tarefa['descricao'] }}</textarea>
+
+            <label for="prioridade">Prioridade:</label>
+            <select id="prioridade" name="prioridade">
+                <option value="Média" {% if tarefa['prioridade'] == 'Média' %}selected{% endif %}>Média</option>
+                <option value="Alta" {% if tarefa['prioridade'] == 'Alta' %}selected{% endif %}>Alta</option>
+                <option value="Baixa" {% if tarefa['prioridade'] == 'Baixa' %}selected{% endif %}>Baixa</option>
+            </select>
+
+            <label for="data_prazo">Prazo Final:</label>
+            <input type="date" id="data_prazo" name="data_prazo" value="{{ tarefa['data_prazo'] }}">
+
+            <button type="submit" class="button-submit">Salvar Alterações</button>
+        </form>
+
+        <div style="text-align: center;">
+            <a href="{{ url_for('index') }}" class="button-back">← Voltar para a lista</a>
+        </div>
+    </main>
+</body>
+</html>
